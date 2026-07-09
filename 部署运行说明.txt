@@ -1,0 +1,49 @@
+==========================================================
+  班级学生信息管理系统 — 部署运行说明
+==========================================================
+
+一、环境要求
+  1. Python 3.8 及以上版本
+  2. Django 5.2
+  3. 无需额外安装数据库（项目使用 SQLite，已包含 db.sqlite3）
+
+二、搭建步骤
+  1. 安装 Python 依赖
+     打开终端，进入项目根目录，执行：
+     pip install django==5.2
+
+  2. 初始化数据库（db.sqlite3 已含测试数据，可跳过此步）
+     python manage.py migrate
+
+  3. 创建管理员账号（可选，用于登录后台）
+     python manage.py createsuperuser
+     按提示输入用户名、邮箱、密码即可
+初始账号admin
+123456
+
+三、启动项目
+  在项目根目录执行：
+  python manage.py runserver
+
+  默认运行在 http://127.0.0.1:8000
+
+四、访问地址
+  前台页面：
+    首页：         http://127.0.0.1:8000/
+    学生列表：     http://127.0.0.1:8000/students/
+    学生详情：     http://127.0.0.1:8000/students/<id>/
+    添加学生：     http://127.0.0.1:8000/students/create/
+    编辑学生：     http://127.0.0.1:8000/students/<id>/edit/
+    删除学生：     http://127.0.0.1:8000/students/<id>/delete/
+
+  后台管理：
+    Django Admin： http://127.0.0.1:8000/admin/
+    默认账号：admin / 123456
+
+五、项目目录结构
+  student_management/          # Django 项目配置
+  students/                    # 学生管理应用（模型/视图/路由/后台）
+  templates/students/          # 前端 HTML 模板
+  static/                     # 静态资源（Bootstrap、字体、图片）
+  db.sqlite3                  # SQLite 数据库文件
+  manage.py                   # Django 管理脚本

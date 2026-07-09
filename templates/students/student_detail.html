@@ -1,0 +1,64 @@
+{% extends 'students/base.html' %}
+{% block title %}{{ student.name }} - 学生详情{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">首页</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'student_list' %}">学生列表</a></li>
+        <li class="breadcrumb-item active" style="color:#1e3a5f;">{{ student.name }}</li>
+    </ol>
+</nav>
+
+<div class="card mx-auto" style="max-width: 640px;">
+    <!-- Header with avatar -->
+    <div class="text-center pt-4 pb-3">
+        <div class="avatar-circle avatar-lg mb-3">{{ student.name.0 }}</div>
+        <h2 style="font-size:1.25rem; font-weight:700; color:#1a1a1a; margin-bottom:2px;">{{ student.name }}</h2>
+        <span class="text-muted small">{{ student.class_name }} &middot; {{ student.gender }}</span>
+    </div>
+
+    <!-- Detail fields -->
+    <div class="px-4 pb-4">
+        <div class="row g-2">
+            <div class="col-6">
+                <div style="background:#faf8f5; border-radius:8px; padding:0.85rem 1rem;">
+                    <div class="text-muted" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em;">姓名</div>
+                    <div class="fw-semibold mt-1">{{ student.name }}</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div style="background:#faf8f5; border-radius:8px; padding:0.85rem 1rem;">
+                    <div class="text-muted" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em;">性别</div>
+                    <div class="fw-semibold mt-1">{{ student.gender }}</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div style="background:#faf8f5; border-radius:8px; padding:0.85rem 1rem;">
+                    <div class="text-muted" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em;">年龄</div>
+                    <div class="fw-semibold mt-1">{{ student.age }} 岁</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div style="background:#faf8f5; border-radius:8px; padding:0.85rem 1rem;">
+                    <div class="text-muted" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em;">班级</div>
+                    <div class="fw-semibold mt-1">{{ student.class_name }}</div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div style="background:#faf8f5; border-radius:8px; padding:0.85rem 1rem;">
+                    <div class="text-muted" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em;">手机号</div>
+                    <div class="fw-semibold mt-1">{{ student.phone }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="background:#fdfcf9; border-top:1px solid #f0ebe3; padding:1rem 1.5rem; border-radius:0 0 10px 10px; display:flex; justify-content:center; gap:0.5rem;">
+        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary btn-sm">返回列表</a>
+        <a href="{% url 'student_update' student.pk %}" class="btn btn-outline-primary btn-sm">编辑信息</a>
+        <a href="{% url 'student_delete' student.pk %}" class="btn btn-outline-danger btn-sm">删除</a>
+    </div>
+</div>
+{% endblock %}

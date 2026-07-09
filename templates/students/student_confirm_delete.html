@@ -1,0 +1,37 @@
+{% extends 'students/base.html' %}
+{% block title %}删除确认 - {{ student.name }}{% endblock %}
+
+{% block content %}
+<h1 class="page-title mb-4">删除确认</h1>
+
+<div class="card mx-auto" style="max-width: 440px;">
+    <div class="card-body p-4 text-center">
+        <!-- Warning icon -->
+        <div style="width:56px; height:56px; border-radius:50%; background:#fef0ed; display:inline-flex; align-items:center; justify-content:center; margin-bottom:1rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c75b4a" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+        </div>
+
+        <h5 style="font-weight:600; color:#1a1a1a;">确定删除此学生吗？</h5>
+        <p class="text-muted small">此操作不可撤销，数据将永久删除。</p>
+
+        <div style="background:#faf8f5; border-radius:8px; padding:1rem; margin:1rem 0; text-align:left; font-size:0.85rem;">
+            <div class="row g-1">
+                <div class="col-6"><span class="text-muted">姓名：</span>{{ student.name }}</div>
+                <div class="col-6"><span class="text-muted">班级：</span>{{ student.class_name }}</div>
+                <div class="col-6"><span class="text-muted">性别：</span>{{ student.gender }}</div>
+                <div class="col-6"><span class="text-muted">年龄：</span>{{ student.age }} 岁</div>
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="d-flex justify-content-center gap-2 mt-3">
+                <a href="{% url 'student_detail' student.pk %}" class="btn btn-outline-secondary">取消</a>
+                <button type="submit" class="btn btn-danger px-4">确认删除</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

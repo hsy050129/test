@@ -1,0 +1,330 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}学生信息管理系统{% endblock %}</title>
+    <link href="{% static 'bootstrap.min.css' %}" rel="stylesheet">
+    <!-- 本地字体：Inter + Noto Sans SC -->
+    <style>
+        @font-face {
+            font-family: 'Inter';
+            src: url("{% static 'inter-400.woff2' %}") format('woff2');
+            font-weight: 400; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: url("{% static 'inter-500.woff2' %}") format('woff2');
+            font-weight: 500; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: url("{% static 'inter-600.woff2' %}") format('woff2');
+            font-weight: 600; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: url("{% static 'inter-700.woff2' %}") format('woff2');
+            font-weight: 700; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Noto Sans SC';
+            src: url("{% static 'noto-sc-400.woff2' %}") format('woff2');
+            font-weight: 400; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Noto Sans SC';
+            src: url("{% static 'noto-sc-500.woff2' %}") format('woff2');
+            font-weight: 500; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Noto Sans SC';
+            src: url("{% static 'noto-sc-600.woff2' %}") format('woff2');
+            font-weight: 600; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Noto Sans SC';
+            src: url("{% static 'noto-sc-700.woff2' %}") format('woff2');
+            font-weight: 700; font-style: normal; font-display: swap;
+        }
+    </style>
+    <style>
+        :root {
+            --color-primary: #1e3a5f;
+            --color-primary-light: #2d5a87;
+            --color-accent: #bf8b5c;
+            --color-accent-light: #d4a76a;
+            --color-bg: #f9f7f4;
+            --color-card: #ffffff;
+            --color-border: #e8e3dc;
+            --color-text: #1a1a1a;
+            --color-text-muted: #6b6560;
+            --color-success: #5b8c5a;
+            --color-danger: #c75b4a;
+            --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid var(--color-border);
+            padding: 0.6rem 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--color-primary) !important;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar-brand img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .nav-link {
+            color: var(--color-text-muted) !important;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 0.45rem 1rem !important;
+            border-radius: 6px;
+            transition: background 0.15s, color 0.15s;
+            margin: 0 2px;
+        }
+        .nav-link:hover { color: var(--color-primary) !important; background: #f3f0eb; }
+        .nav-link.active { color: var(--color-primary) !important; background: #edf2f8; font-weight: 600; }
+
+        /* ── Buttons ── */
+        .btn {
+            font-weight: 500;
+            font-size: 0.875rem;
+            border-radius: 6px;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.15s;
+            letter-spacing: 0.01em;
+        }
+        .btn-primary {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+        .btn-primary:hover {
+            background: var(--color-primary-light);
+            border-color: var(--color-primary-light);
+        }
+        .btn-outline-primary {
+            color: var(--color-primary);
+            border-color: #c5cdd8;
+        }
+        .btn-outline-primary:hover {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: #fff;
+        }
+        .btn-outline-secondary { color: var(--color-text-muted); border-color: #d5cfc8; }
+        .btn-outline-secondary:hover { background: #f3f0eb; color: var(--color-text); border-color: #c5bdb4; }
+        .btn-outline-danger { color: var(--color-danger); border-color: #e8cfca; }
+        .btn-outline-danger:hover { background: var(--color-danger); border-color: var(--color-danger); color: #fff; }
+        .btn-danger { background: var(--color-danger); border-color: var(--color-danger); }
+        .btn-danger:hover { background: #b04a3b; border-color: #b04a3b; }
+        .btn-sm { padding: 0.3rem 0.75rem; font-size: 0.8rem; }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--color-card);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        /* ── Tables ── */
+        .table {
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+        .table thead th {
+            background: #faf8f5;
+            border-bottom: 2px solid #e0dbd3;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.75rem 1rem;
+            white-space: nowrap;
+        }
+        .table tbody td {
+            padding: 0.7rem 1rem;
+            vertical-align: middle;
+            border-color: #f0ebe3;
+        }
+        .table tbody tr:hover { background: #fdfbf8; }
+
+        /* ── Forms ── */
+        .form-control, .form-select {
+            font-size: 0.875rem;
+            border: 1px solid #d5cfc8;
+            border-radius: 6px;
+            padding: 0.55rem 0.85rem;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            background: #fff;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.08);
+        }
+        .form-label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.4rem;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: #fff;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+
+        /* ── Utilities ── */
+        .page-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-text);
+            letter-spacing: -0.01em;
+        }
+        .text-muted { color: var(--color-text-muted) !important; }
+        .badge-light { background: #f3f0eb; color: var(--color-text-muted); font-weight: 500; }
+        .breadcrumb { font-size: 0.8rem; }
+        .breadcrumb a { color: var(--color-text-muted); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--color-primary); }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1.1;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+        }
+
+        .avatar-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #edf2f8;
+            color: var(--color-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .avatar-lg {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+        }
+
+        .divider {
+            width: 40px;
+            height: 3px;
+            background: var(--color-accent);
+            border-radius: 2px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+        .feature-icon.blue { background: #edf2f8; color: var(--color-primary); }
+        .feature-icon.green { background: #edf5ec; color: var(--color-success); }
+        .feature-icon.gold { background: #fdf6ed; color: var(--color-accent); }
+
+        .img-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+        }
+
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.2rem; }
+            .stat-number { font-size: 1.5rem; }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="{% static '导航栏.webp' %}" alt="logo">
+                学生信息管理
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}" href="{% url 'student_list' %}">学生列表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'student_create' %}active{% endif %}" href="{% url 'student_create' %}">添加学生</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-shrink-0">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            学生信息管理系统 &copy; 2026
+        </div>
+    </footer>
+
+    <script src="{% static 'bootstrap.bundle.min.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
